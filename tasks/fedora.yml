@@ -1,0 +1,26 @@
+---
+- name: Install Dependencies
+  ansible.builtin.dnf:
+    name: "{{ docker_fedora_deps }}"
+    state: present
+
+- name: Add Docker's Repository
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/fedora/docker-ce.repo
+    dest: /etc/yum.repos.d/docker-ce.repo
+    mode: "0644"
+
+- name: Install Docker CE
+  ansible.builtin.dnf:
+    name: "{{ 'docker-ce-' + docker_ce_version if docker_ce_version else 'docker-ce' }}"
+    state: "{{ 'present' if docker_ce_version else 'latest' }}"
+  notify: Start and enable Docker
+
+- name: Verify Docker version
+  ansible.builtin.command: docker --version
+  register: docker_version_output
+  changed_when: false
+
+- name: Show Docker version
+  ansible.builtin.debug:
+    msg: "{{ docker_version_output.stdout }}"

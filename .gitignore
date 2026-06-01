@@ -1,0 +1,8 @@
+*.retry
+*.pyc
+__pycache__/
+.molecule/
+molecule/*/molecule.yml.bak
+.cache/
+.pytest_cache/
+.tox/

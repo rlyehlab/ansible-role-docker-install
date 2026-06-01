@@ -1,0 +1,31 @@
+---
+galaxy_info:
+  role_name: docker_install
+  author: saico
+  description: Installs Docker CE from the official Docker repository on Debian, Ubuntu, and Fedora.
+  license: MIT
+  min_ansible_version: "2.14"
+
+  platforms:
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+    - name: Fedora
+      versions:
+        - "37"
+        - "38"
+        - "39"
+        - "40"
+        - "41"
+        - "42"
+
+  galaxy_tags:
+    - docker
+    - containers
+
+dependencies: []

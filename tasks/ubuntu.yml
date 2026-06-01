@@ -1,0 +1,35 @@
+---
+- name: Install Dependencies
+  ansible.builtin.apt:
+    update_cache: yes
+    cache_valid_time: 3600
+    name: "{{ docker_ubuntu_deps }}"
+    state: present
+
+- name: Add Docker's GPG key
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    dest: /etc/apt/keyrings/docker.asc
+    mode: "0644"
+
+- name: Add Docker's Repository
+  ansible.builtin.apt_repository:
+    repo: "deb [arch={{ docker_arch }} signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+    state: present
+    filename: docker-ce
+    update_cache: yes
+
+- name: Install Docker CE
+  ansible.builtin.apt:
+    name: "{{ 'docker-ce=' + docker_ce_version if docker_ce_version else 'docker-ce' }}"
+    state: "{{ 'present' if docker_ce_version else 'latest' }}"
+  notify: Start and enable Docker
+
+- name: Verify Docker version
+  ansible.builtin.command: docker --version
+  register: docker_version_output
+  changed_when: false
+
+- name: Show Docker version
+  ansible.builtin.debug:
+    msg: "{{ docker_version_output.stdout }}"
