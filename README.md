@@ -1,4 +1,4 @@
-# ansible_role_docker-install
+# ansible_role_docker_install
 
 Installs Docker CE from the official Docker repository on Debian, Ubuntu, and Fedora.
 
@@ -45,11 +45,11 @@ Leave it empty (the default) to always install the latest release.
 ```yaml
 - hosts: all
   roles:
-    - role: ansible_role_docker-install
+    - role: ansible_role_docker_install
 
 - hosts: all
   roles:
-    - role: ansible_role_docker-install
+    - role: ansible_role_docker_install
       vars:
         docker_ce_version: "5:26.1.4-1~debian.12~bookworm"
 ```
